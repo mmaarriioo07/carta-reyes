@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carta a los Reyes Magos</title>
+    
+    <!-- Carga de Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Fuentes de Google: Inter para legibilidad, Playfair Display para elegancia y Dancing Script para estilo manuscrito -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+
+    <!-- Configuración personalizada de Tailwind para las fuentes y colores -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['"Playfair Display"', 'serif'],
+                        script: ['"Dancing Script"', 'cursive'],
+                    },
+                    colors: {
+                        parchment: '#fdfbf7',
+                        gold: {
+                            400: '#e5b84b',
+                            500: '#d4a02c',
+                            600: '#b5841d',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="min-h-screen bg-gradient-to-br from-slate-950 via-indigo-950 to-slate-900 text-slate-800 font-sans antialiased selection:bg-amber-200 selection:text-amber-950 py-8 px-4 sm:px-6 lg:px-8 print:bg-white print:p-0">
+
+    <!-- Fondo decorativo de estrellas (oculto al imprimir) -->
+    <div class="fixed inset-0 overflow-hidden pointer-events-none print:hidden" aria-hidden="true">
+        <div class="absolute top-10 left-[10%] text-amber-300/40 animate-pulse">✦</div>
+        <div class="absolute top-24 right-[15%] text-amber-200/50 text-xl animate-pulse">★</div>
+        <div class="absolute top-1/3 left-[5%] text-amber-300/30 text-2xl">✦</div>
+        <div class="absolute bottom-24 right-[8%] text-amber-200/40 text-lg animate-pulse">✦</div>
+        <div class="absolute bottom-12 left-[20%] text-amber-300/30">★</div>
+    </div>
+
+    <!-- Contenedor principal centrado -->
+    <main class="relative max-w-2xl mx-auto">
+
+        <!-- Barra superior de acciones rápidas (oculta al imprimir) -->
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-6 print:hidden">
+            <div class="flex items-center gap-2 text-amber-200/90 text-sm font-medium">
+                <span class="inline-block w-2 h-2 rounded-full bg-amber-400 animate-ping"></span>
+                <span>Correo Real de Oriente</span>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+                <button 
+                    id="btn-randomize" 
+                    type="button"
+                    class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 active:scale-95 text-slate-950 font-semibold text-sm shadow-lg shadow-amber-500/20 transition-all cursor-pointer">
+                    <!-- Icono SVG de mezcla -->
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                    </svg>
+                    <span>Nuevos productos aleatorios</span>
+                </button>
+                <button 
+                    id="btn-print" 
+                    type="button"
+                    class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 active:scale-95 text-white border border-white/15 font-medium text-sm backdrop-blur-sm transition-all cursor-pointer">
+                    <!-- Icono SVG de impresora -->
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+                    </svg>
+                    <span>Imprimir</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Hoja de la Carta (Diseño tipo pergamino real) -->
+        <article class="relative bg-parchment rounded-3xl shadow-2xl shadow-black/50 p-4 sm:p-6 md:p-8 border border-amber-200/80 print:shadow-none print:border-none print:p-0">
+            
+            <!-- Marco interior decorativo dorado -->
+            <div class="relative rounded-2xl border-2 border-amber-400/60 p-6 sm:p-10 md:p-12 overflow-hidden">
+                
+                <!-- Esquinas ornamentales -->
+                <div class="absolute top-2 left-2 w-6 h-6 border-t-2 border-l-2 border-amber-500/70 rounded-tl-lg pointer-events-none"></div>
+                <div class="absolute top-2 right-2 w-6 h-6 border-t-2 border-r-2 border-amber-500/70 rounded-tr-lg pointer-events-none"></div>
+                <div class="absolute bottom-2 left-2 w-6 h-6 border-b-2 border-l-2 border-amber-500/70 rounded-bl-lg pointer-events-none"></div>
+                <div class="absolute bottom-2 right-2 w-6 h-6 border-b-2 border-r-2 border-amber-500/70 rounded-br-lg pointer-events-none"></div>
+
+                <!-- Sello Postal Real (Esquina superior derecha en pantallas medianas y grandes) -->
+                <div class="hidden sm:flex flex-col items-center justify-center absolute top-6 right-6 w-20 h-24 bg-rose-900 text-amber-100 rounded-xl border-2 border-dashed border-amber-300/80 shadow-md rotate-3 select-none">
+                    <svg class="w-8 h-8 text-amber-300 mb-1" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M5 16L3 5l5.5 5L12 4l3.5 6L21 5l-2 11H5zm14 3c0 .6-.4 1-1 1H6c-.6 0-1-.4-1-1v-1h14v1z"/>
+                    </svg>
+                    <span class="text-[10px] uppercase tracking-widest font-semibold text-amber-200">Oriente</span>
+                    <span class="text-[9px] text-amber-300/90">5 de Enero</span>
+                </div>
+
+                <!-- Cabecera de la Carta -->
+                <header class="text-center mb-8 sm:mb-10">
+                    <!-- Icono Corona Real -->
+                    <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-gradient-to-br from-amber-400 to-amber-600 text-white shadow-lg shadow-amber-500/30 mb-4">
+                        <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M5 16L3 5l5.5 5L12 4l3.5 6L21 5l-2 11H5zm14 3c0 .6-.4 1-1 1H6c-.6 0-1-.4-1-1v-1h14v1z"/>
+                        </svg>
+                    </div>
+                    
+                    <p class="text-xs font-semibold uppercase tracking-[0.25em] text-rose-800 mb-2">
+                        Sus Majestades de Oriente
+                    </p>
+                    <h1 class="font-script text-4xl sm:text-5xl md:text-6xl text-slate-900 font-bold leading-tight">
+                        Queridos Reyes Magos
+                    </h1>
+                    <p class="font-serif italic text-amber-700 mt-2 text-base sm:text-lg">
+                        Melchor, Gaspar y Baltasar
+                    </p>
+
+                    <!-- Separador decorativo con estrella -->
+                    <div class="flex items-center justify-center gap-3 mt-5">
+                        <span class="h-px w-16 bg-gradient-to-r from-transparent to-amber-400"></span>
+                        <span class="text-amber-500 text-sm">★</span>
+                        <span class="h-px w-16 bg-gradient-to-l from-transparent to-amber-400"></span>
+                    </div>
+                </header>
+
+                <!-- Texto introductorio -->
+                <section class="mb-8 text-slate-700 leading-relaxed text-base sm:text-lg">
+                    <p class="font-serif">
+                        Este año me he esforzado mucho, he intentado portarme lo mejor posible y ayudar a quienes me rodean. 
+                        Con muchísima ilusión, os dejo mi lista de deseos para esta noche mágica:
+                    </p>
+                </section>
+
+                <!-- Sección de Lista de Productos Aleatorios (Solo el nombre) -->
+                <section aria-labelledby="titulo-deseos" class="mb-8">
+                    <div class="flex items-center justify-between mb-4">
+                        <h2 id="titulo-deseos" class="font-serif text-xl sm:text-2xl font-bold text-rose-900 flex items-center gap-2">
+                            <span>Mi lista de deseos</span>
+                        </h2>
+                        <span id="contador-productos" class="text-xs font-semibold px-3 py-1 rounded-full bg-amber-100 text-amber-900 border border-amber-200">
+                            7 deseos
+                        </span>
+                    </div>
+
+                    <!-- Lista dinámica donde se inyectan los nombres de los productos -->
+                    <ul id="lista-productos" class="space-y-3">
+                        <!-- Los elementos se renderizan mediante JavaScript -->
+                    </ul>
+
+                    <!-- Formulario rápido para añadir un producto propio (oculto al imprimir) -->
+                    <form id="form-agregar" class="mt-5 flex flex-col sm:flex-row gap-2 print:hidden">
+                        <label for="input-nuevo-producto" class="sr-only">Añadir un producto</label>
+                        <input 
+                            type="text" 
+                            id="input-nuevo-producto" 
+                            placeholder="Escribe otro producto para añadir..." 
+                            maxlength="60"
+                            class="flex-1 px-4 py-2.5 rounded-xl bg-white border border-amber-300/80 text-slate-800 placeholder-slate-400 text-sm focus:outline-none focus:ring-2 focus:ring-amber-400 focus:border-amber-400 transition-all"
+                        >
+                        <button 
+                            type="submit" 
+                            class="px-5 py-2.5 rounded-xl bg-rose-800 hover:bg-rose-700 active:scale-95 text-white font-medium text-sm shadow-sm transition-all cursor-pointer">
+                            + Añadir deseo
+                        </button>
+                    </form>
+                </section>
+
+                <!-- Selector interactivo de Rey Mago favorito -->
+                <section class="mb-8 p-4 rounded-2xl bg-amber-100/50 border border-amber-200/80">
+                    <p class="text-xs font-semibold uppercase tracking-wider text-amber-900/80 mb-3 text-center">
+                        Mi Rey Mago favorito es:
+                    </p>
+                    <div class="grid grid-cols-3 gap-2 sm:gap-3" role="radiogroup" aria-label="Elegir Rey Mago favorito">
+                        <button type="button" data-rey="Melchor" class="btn-rey py-2 px-3 rounded-xl text-sm font-serif font-semibold border transition-all cursor-pointer bg-white border-amber-300 text-slate-700 hover:border-amber-500">
+                            Melchor
+                        </button>
+                        <button type="button" data-rey="Gaspar" class="btn-rey py-2 px-3 rounded-xl text-sm font-serif font-semibold border transition-all cursor-pointer bg-amber-500 border-amber-600 text-white shadow-sm">
+                            Gaspar
+                        </button>
+                        <button type="button" data-rey="Baltasar" class="btn-rey py-2 px-3 rounded-xl text-sm font-serif font-semibold border transition-all cursor-pointer bg-white border-amber-300 text-slate-700 hover:border-amber-500">
+                            Baltasar
+                        </button>
+                    </div>
+                </section>
+
+                <!-- Despedida y Firma -->
+                <footer class="pt-6 border-t border-amber-200/80 flex flex-col sm:flex-row sm:items-end justify-between gap-6">
+                    <div class="text-sm text-slate-600 font-serif italic max-w-xs">
+                        "Prometo dejar agua para los camellos y un poco de roscón junto al árbol."
+                    </div>
+                    <div class="text-left sm:text-right">
+                        <p class="text-xs uppercase tracking-widest text-amber-800 font-semibold mb-1">
+                            Con mucho cariño,
+                        </p>
+                        <!-- Campo editable para que el usuario escriba su firma -->
+                        <input 
+                            type="text" 
+                            value="Tu Nombre" 
+                            aria-label="Tu nombre para firmar la carta"
+                            class="font-script text-3xl sm:text-4xl text-rose-900 bg-transparent border-b border-dashed border-amber-400 focus:border-rose-700 focus:outline-none w-48 sm:text-right pb-1 transition-colors"
+                        >
+                        <p class="text-xs text-slate-500 mt-1.5">Diciembre de 2026</p>
+                    </div>
+                </footer>
+
+            </div>
+        </article>
+    </main>
+
+    <!-- Notificación flotante (Toast) para evitar el uso de alert() -->
+    <div 
+        id="toast" 
+        role="status" 
+        aria-live="polite"
+        class="fixed bottom-5 left-1/2 -translate-x-1/2 px-5 py-3 rounded-2xl bg-slate-900/95 text-amber-200 border border-amber-400/40 shadow-xl text-sm font-medium opacity-0 pointer-events-none transition-all duration-300 translate-y-4 print:hidden">
+        Lista actualizada
+    </div>
+
+    <!-- Lógica JavaScript para los productos aleatorios e interactividad -->
+    <script>
+        /**
+         * Banco de productos aleatorios (solo el nombre, tal como se solicitó).
+         */
+        const BANCO_PRODUCTOS = [
+            "Auriculares inalámbricos",
+            "Consola portátil retro",
+            "Cafetera italiana",
+            "Mochila impermeable",
+            "Reloj inteligente",
+            "Lámpara de escritorio LED",
+            "Altavoz Bluetooth",
+            "Juego de mesa cooperativo",
+            "Teclado mecánico",
+            "Zapatillas deportivas",
+            "Libro de misterio",
+            "Cámara instantánea",
+            "Taza térmica",
+            "Pijama de franela",
+            "Botella de acero inoxidable",
+            "Patinete eléctrico",
+            "Sudadera con capucha",
+            "Puzzle de 1000 piezas",
+            "Ratón ergonómico",
+            "Manta de terciopelo",
+            "Batería externa portátil",
+            "Perfume cítrico",
+            "Cuaderno de tapa dura",
+            "Gafas de sol polarizadas",
+            "Pluma estilográfica",
+            "Tocadiscos vintage",
+            "Esterilla de yoga",
+            "Bolso bandolera",
+            "Ajedrez de madera",
+            "Proyector de estrellas",
+            "Cartera de piel",
+            "Set de acuarelas",
+            "Bicicleta urbana",
+            "Guantes de lana",
+            "Libro de cocina"
+        ];
+
+        // Estado de la aplicación
+        let productosActuales = [];
+        let toastTimeout = null;
+
+        // Referencias a elementos del DOM
+        const listaEl = document.getElementById('lista-productos');
+        const contadorEl = document.getElementById('contador-productos');
+        const btnRandomize = document.getElementById('btn-randomize');
+        const btnPrint = document.getElementById('btn-print');
+        const formAgregar = document.getElementById('form-agregar');
+        const inputNuevoProducto = document.getElementById('input-nuevo-producto');
+        const toastEl = document.getElementById('toast');
+        const botonesRey = document.querySelectorAll('.btn-rey');
+
+        /**
+         * Muestra una notificación temporal no intrusiva.
+         * @param {string} mensaje - Texto a mostrar.
+         */
+        function mostrarToast(mensaje) {
+            try {
+                toastEl.textContent = mensaje;
+                toastEl.classList.remove('opacity-0', 'translate-y-4');
+                toastEl.classList.add('opacity-100', 'translate-y-0');
+
+                if (toastTimeout) clearTimeout(toastTimeout);
+                toastTimeout = setTimeout(() => {
+                    toastEl.classList.remove('opacity-100', 'translate-y-0');
+                    toastEl.classList.add('opacity-0', 'translate-y-4');
+                }, 2200);
+            } catch (error) {
+                console.error('Error mostrando notificación:', error);
+            }
+        }
+
+        /**
+         * Selecciona una cantidad específica de productos al azar sin repetir.
+         * Utiliza el algoritmo de Fisher-Yates para mezclar.
+         * @param {number} cantidad - Número de productos a seleccionar.
+         * @returns {string[]} Lista de nombres de productos.
+         */
+        function obtenerProductosAleatorios(cantidad = 7) {
+            const copia = [...BANCO_PRODUCTOS];
+            for (let i = copia.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [copia[i], copia[j]] = [copia[j], copia[i]];
+            }
+            return copia.slice(0, cantidad);
+        }
+
+        /**
+         * Renderiza la lista de productos en el DOM (mostrando únicamente el nombre).
+         */
+        function renderizarLista() {
+            try {
+                listaEl.innerHTML = '';
+
+                if (productosActuales.length === 0) {
+                    listaEl.innerHTML = `
+                        <li class="text-center py-6 text-slate-400 italic text-sm bg-white/60 rounded-xl border border-dashed border-amber-300">
+                            Tu lista está vacía. Pulsa "Nuevos productos aleatorios" o añade un deseo.
+                        </li>
+                    `;
+                } else {
+                    productosActuales.forEach((nombreProducto, indice) => {
+                        const li = document.createElement('li');
+                        li.className = 'group flex items-center justify-between gap-3 px-4 py-3 rounded-xl bg-white/90 border border-amber-200/80 shadow-sm hover:border-amber-400 hover:shadow-md transition-all';
+
+                        // Contenido principal: número + nombre del producto
+                        const contenedorTexto = document.createElement('div');
+                        contenedorTexto.className = 'flex items-center gap-3 min-w-0';
+
+                        const numero = document.createElement('span');
+                        numero.className = 'flex-shrink-0 w-7 h-7 rounded-full bg-amber-100 text-amber-800 font-serif font-bold text-sm flex items-center justify-center border border-amber-300/70';
+                        numero.textContent = indice + 1;
+
+                        const nombre = document.createElement('span');
+                        nombre.className = 'text-slate-800 font-medium text-base sm:text-lg truncate';
+                        nombre.textContent = nombreProducto;
+
+                        contenedorTexto.appendChild(numero);
+                        contenedorTexto.appendChild(nombre);
+
+                        // Botón para eliminar un deseo individual (oculto al imprimir)
+                        const btnEliminar = document.createElement('button');
+                        btnEliminar.type = 'button';
+                        btnEliminar.setAttribute('aria-label', `Eliminar ${nombreProducto}`);
+                        btnEliminar.className = 'flex-shrink-0 p-1.5 rounded-lg text-slate-400 hover:text-rose-700 hover:bg-rose-50 transition-colors cursor-pointer print:hidden';
+                        btnEliminar.innerHTML = `
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                            </svg>
+                        `;
+                        btnEliminar.addEventListener('click', () => {
+                            productosActuales.splice(indice, 1);
+                            renderizarLista();
+                        });
+
+                        li.appendChild(contenedorTexto);
+                        li.appendChild(btnEliminar);
+                        listaEl.appendChild(li);
+                    });
+                }
+
+                // Actualizar el contador de deseos
+                const total = productosActuales.length;
+                contadorEl.textContent = total === 1 ? '1 deseo' : `${total} deseos`;
+            } catch (error) {
+                console.error('Error al renderizar la lista:', error);
+            }
+        }
+
+        // Evento: Generar una nueva lista de productos aleatorios
+        btnRandomize.addEventListener('click', () => {
+            productosActuales = obtenerProductosAleatorios(7);
+            renderizarLista();
+            mostrarToast('✨ ¡Nueva lista aleatoria generada!');
+        });
+
+        // Evento: Imprimir la carta
+        btnPrint.addEventListener('click', () => {
+            window.print();
+        });
+
+        // Evento: Añadir un producto personalizado
+        formAgregar.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const nuevoNombre = inputNuevoProducto.value.trim();
+            if (!nuevoNombre) return;
+
+            productosActuales.push(nuevoNombre);
+            inputNuevoProducto.value = '';
+            renderizarLista();
+            mostrarToast(`🎁 "${nuevoNombre}" añadido a tu carta`);
+        });
+
+        // Evento: Seleccionar Rey Mago favorito
+        botonesRey.forEach((boton) => {
+            boton.addEventListener('click', () => {
+                botonesRey.forEach((b) => {
+                    b.className = 'btn-rey py-2 px-3 rounded-xl text-sm font-serif font-semibold border transition-all cursor-pointer bg-white border-amber-300 text-slate-700 hover:border-amber-500';
+                });
+                boton.className = 'btn-rey py-2 px-3 rounded-xl text-sm font-serif font-semibold border transition-all cursor-pointer bg-amber-500 border-amber-600 text-white shadow-sm';
+                mostrarToast(`👑 Has elegido a ${boton.dataset.rey}`);
+            });
+        });
+
+        // Inicializar la carta con 7 productos aleatorios al cargar la página
+        window.addEventListener('DOMContentLoaded', () => {
+            productosActuales = obtenerProductosAleatorios(7);
+            renderizarLista();
+        });
+    </script>
+</body>
+</html>
